@@ -1,0 +1,53 @@
+---
+import Site from "../../layouts/Site.astro";
+import Icon from "../../components/Icon.astro";
+import Server from "../../components/Server.astro";
+import { products, type Product } from "../../data/products";
+
+export function getStaticPaths() {
+  return products.map(product => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+interface Props { product: Product }
+const { product } = Astro.props;
+---
+<Site {product} description={product.description}>
+  <div class="wrap hero detail">
+    <div>
+      <a class="back inline-flex items-center gap-2" href={import.meta.env.BASE_URL + "#products"}>
+        <Icon name="back" size={18} /> All products
+      </a>
+      <p class="eyebrow">Planned product</p>
+      <h1>{product.name}</h1>
+      <p class="intro">{product.description}</p>
+    </div>
+    <Server {product} />
+  </div>
+  <section class="wrap section">
+    <h2>How it will work</h2>
+    <div class="columns grid md:grid-cols-2">
+      {product.components.map(([title, copy]) => (
+        <div>
+          <h3>{title}</h3>
+          <p>{copy}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+  <section class="band" aria-labelledby="example-heading">
+    <div class="wrap grid gap-10 md:grid-cols-2">
+      <div>
+        <p class="eyebrow">Example workflow</p>
+        <h2 id="example-heading">{product.example.title}</h2>
+      </div>
+      <div>
+        {product.example.steps.map(([title, copy], index) => (
+          <details name="workflow" open={index === 0}>
+            <summary><span class="step">0{index + 1}</span> {title}</summary>
+            <p>{copy}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</Site>

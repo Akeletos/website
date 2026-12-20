@@ -1,0 +1,25 @@
+{
+  "name": "akeletos-website",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "check": "astro check",
+    "check:design": "akeletos-check src",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@akeletos/design-system": "git+ssh://git@github.com/Akeletos/design-system.git#f7e94d76f47c7eb2f78e4ef584fdf415dffdfebd",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.0",
+    "tailwindcss": "4.3.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.10",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=22.22.0"
+  }
+}

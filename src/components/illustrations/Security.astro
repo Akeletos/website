@@ -1,0 +1,31 @@
+<defs>
+  <path id="shield" d="M0 -124Q49 -91 107 -85V-15C107 63 48 110 0 134C-48 110 -107 63 -107 -15V-85Q-49 -91 0 -124Z"/>
+  <clipPath id="inside"><use href="#shield"/></clipPath>
+  <linearGradient id="glass" x2=".8" y2="1">
+    <stop stop-color="var(--ake-pine)"/>
+    <stop offset=".65" stop-color="var(--metal)"/>
+    <stop offset="1" stop-color="var(--ake-graphite)"/>
+  </linearGradient>
+  <linearGradient id="sweep" x2="0" y2="1">
+    <stop stop-color="var(--ake-mint)" stop-opacity="0"/>
+    <stop offset="1" stop-color="var(--ake-mint)" stop-opacity=".5"/>
+  </linearGradient>
+</defs>
+<use href="#lit-unit" transform="translate(340 332) scale(.93)"/>
+<ellipse cx="340" cy="331" rx="92" ry="37" fill="var(--ake-graphite)" opacity=".65" filter="url(#bloom)"/>
+<g transform="translate(340 184) skewY(-7)">
+  <use href="#shield" stroke="var(--ake-mint)" stroke-width="8" filter="url(#bloom)"/>
+  <path d="M0 -124H13Q62 -91 120 -85V-15C120 63 61 110 13 134H0Z" fill="var(--metal)" stroke="var(--edge)" stroke-width="2"/>
+  <use href="#shield" fill="url(#glass)" stroke="var(--shine)" stroke-width="3"/>
+  <g clip-path="url(#inside)">
+    <rect x="-110" y="-125" width="220" height="265" fill="url(#grid)" />
+    <path d="M0 -125V136H-110V-125Z" fill="var(--ake-mint)" opacity=".1"/>
+    <g class="scan">
+      <rect x="-110" y="-65" width="220" height="65" fill="url(#sweep)"/>
+      <path d="M-110 0H110" stroke="var(--shine)" stroke-width="3"/>
+    </g>
+  </g>
+  <use href="#shield" transform="scale(.89)" stroke="var(--ake-mint)" stroke-width="1.6"/>
+  <path id="check" d="M-45 -3 -12 30 48 -34" stroke="var(--shine)" stroke-width="14" stroke-linecap="round"/>
+  <use href="#check" filter="url(#glow)"/>
+</g>

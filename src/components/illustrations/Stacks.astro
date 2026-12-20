@@ -1,0 +1,25 @@
+<defs>
+  <g id="cluster">
+    <use href="#lit-unit" y="78"/>
+    <use href="#unit"/>
+    <g transform="matrix(1 .53 -1 .53 0 0)" stroke="var(--ake-mint)" stroke-width="5">
+      <path d="M-46 -28H46V28H-46Z M-46 39H46 M-46 50H46" />
+      <path d="M-17 0H17 M0 -17V17" />
+    </g>
+  </g>
+</defs>
+<g stroke="var(--ake-accent)" stroke-width="2.5">
+  {["M340 187V246L165 336", "M340 187V246L515 336"].map(d => (
+    <g>
+      <path {d} opacity=".6" />
+      <path class="deploy" {d} pathLength="100" stroke-width="10" stroke-linecap="round" />
+    </g>
+  ))}
+</g>
+<circle cx="340" cy="246" r="6" stroke="var(--ake-accent)" fill="var(--ake-bg)" stroke-width="3"/>
+<g transform="translate(340 102) scale(.68)">
+  <use href="#lit-unit" y="78"/>
+  <use href="#branded-unit"/>
+</g>
+<use href="#cluster" transform="translate(165 305) scale(.62)"/>
+<use href="#cluster" transform="translate(515 305) scale(.62)"/>

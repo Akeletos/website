@@ -1,0 +1,98 @@
+---
+import "../styles/global.css";
+import Icon from "../components/Icon.astro";
+import { products, productUrl, type Product } from "../data/products";
+import favicon from "@akeletos/design-system/assets/web/favicon.svg?url";
+import rasterIcon from "@akeletos/design-system/assets/web/favicon-32.png?url";
+import touchIcon from "@akeletos/design-system/assets/web/apple-touch-icon.png?url";
+import social from "@akeletos/design-system/assets/profile/akeletos-social.png?url";
+
+interface Props {
+  product?: Product;
+  description: string;
+}
+
+const { product, description } = Astro.props;
+const title = product ? `${product.name} · Akeletos` : "Akeletos · Kubernetes tools for operators";
+const home = import.meta.env.BASE_URL;
+const navigation = [
+  { label: "Overview", href: home, current: !product },
+  ...products.map(item => ({ label: item.name, href: productUrl(item), current: item.slug === product?.slug })),
+];
+---
+<!doctype html>
+<html lang="en" class="ake-ui" data-akeletos-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="icon" type="image/svg+xml" href={favicon} />
+    <link rel="icon" type="image/png" sizes="32x32" href={rasterIcon} />
+    <link rel="apple-touch-icon" href={touchIcon} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={new URL(social, Astro.site)} />
+    <script is:inline>
+      try {
+        if (localStorage.getItem("akeletos-theme") === "light") {
+          document.documentElement.dataset.akeletosTheme = "light";
+        }
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap bar flex items-center">
+        <a class="ake-brand" href={home} aria-label="Akeletos"></a>
+        <nav aria-label="Primary" id="navigation">
+          {navigation.map(({ label, href, current }) => (
+            <a href={href} aria-current={current ? "page" : undefined}>{label}</a>
+          ))}
+        </nav>
+        <button id="theme" class="control" type="button" aria-label="Light mode" aria-pressed="false" hidden>
+          <Icon name="sun" /><Icon name="moon" />
+        </button>
+        <button id="menu" class="control" type="button" aria-label="Navigation menu" aria-controls="navigation" aria-expanded="false" hidden>
+          <Icon name="menu" /><Icon name="close" />
+        </button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <div class="wrap flex items-center justify-between">
+        <a class="ake-brand" href={home} aria-label="Akeletos"></a>
+        <a href={home + "#products"}>All products <Icon name="right" size={17} /></a>
+      </div>
+    </footer>
+    <script>
+      const theme = document.querySelector<HTMLButtonElement>("#theme")!;
+      const menu = document.querySelector<HTMLButtonElement>("#menu")!;
+      const root = document.documentElement;
+      theme.hidden = menu.hidden = false;
+      theme.setAttribute("aria-pressed", String(root.dataset.akeletosTheme === "light"));
+      theme.addEventListener("click", () => {
+        const next = root.dataset.akeletosTheme === "dark" ? "light" : "dark";
+        root.dataset.akeletosTheme = next;
+        theme.setAttribute("aria-pressed", String(next === "light"));
+        try { localStorage.setItem("akeletos-theme", next); } catch {}
+      });
+
+      const nav = document.querySelector("nav")!;
+      function setMenu(open: boolean) {
+        menu.setAttribute("aria-expanded", String(open));
+        nav.classList.toggle("open", open);
+        if (open) nav.querySelector("a")?.focus();
+      }
+      menu.addEventListener("click", () => setMenu(!nav.classList.contains("open")));
+      document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && nav.classList.contains("open")) {
+          setMenu(false);
+          menu.focus();
+        }
+      });
+    </script>
+  </body>
+</html>

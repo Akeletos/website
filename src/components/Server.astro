@@ -1,0 +1,110 @@
+---
+import type { Product } from "../data/products";
+import Icon from "./Icon.astro";
+import Rack from "./illustrations/Rack.astro";
+import Security from "./illustrations/Security.astro";
+import Stacks from "./illustrations/Stacks.astro";
+import Recovery from "./illustrations/Recovery.astro";
+import "../styles/illustrations.css";
+
+interface Props { product?: Product }
+const { product } = Astro.props;
+const traces = [
+  "M51 128v38l84 44h76",
+  "M16 238h46l64 34h80",
+  "M108 362l82 -43h45",
+  "M90 441l101 -53v-26l47 -25",
+  "M196 56v32l66 35",
+  "M486 52v42l-64 34",
+  "M611 97v43l-103 54h-57",
+  "M665 206h-67l-112 59",
+  "M598 328h-35l-80 -42",
+  "M665 386h-75l-105 -55",
+  "M557 447l-94 -50v-31l-42 -22",
+  "M192 474l92 -49v-36",
+];
+const chips = [[51,128], [611,97]];
+if (!product || product.slug === "security") chips.push([108,362], [598,328]);
+const sparks = [[120,82],[57,282],[88,242],[191,167],[259,37],[499,133],[625,211],[578,257],[632,308],[559,395],[384,451],[172,423]];
+---
+<div class="art">
+  <svg class="server" viewBox="0 0 680 500" aria-hidden="true" fill="none" stroke-linejoin="round">
+    <defs>
+      <pattern id="grid" width="72" height="38" patternUnits="userSpaceOnUse">
+        <path d="M0 0 72 38M72 0 0 38" stroke="var(--ake-muted)" stroke-width=".8" opacity=".22"/>
+        <circle cx="36" cy="19" r="1.5" fill="var(--ake-muted)" opacity=".55"/>
+      </pattern>
+      <radialGradient id="fade">
+        <stop offset=".46" stop-color="var(--ake-white)" />
+        <stop offset="1" stop-color="var(--ake-white)" stop-opacity="0"/>
+      </radialGradient>
+      <mask id="field"><rect width="680" height="500" fill="url(#fade)" /></mask>
+      <linearGradient id="front">
+        <stop stop-color="var(--metal)"/>
+        <stop offset=".06" stop-color="var(--surface)"/>
+        <stop offset=".25" stop-color="var(--metal)"/>
+        <stop offset=".49" stop-color="var(--surface)"/>
+        <stop offset=".56" stop-color="var(--ake-graphite)"/>
+        <stop offset=".95" stop-color="var(--metal)"/>
+        <stop offset="1" stop-color="var(--surface)"/>
+      </linearGradient>
+      <filter id="glow" x="-198" y="-75" width="396" height="215" filterUnits="userSpaceOnUse">
+        <feGaussianBlur stdDeviation="4"/>
+      </filter>
+      <filter id="bloom" x="-70%" y="-70%" width="240%" height="240%">
+        <feGaussianBlur stdDeviation="14"/>
+      </filter>
+      <g id="chip">
+        <path d="M-23 0 0 -12 23 0v7L0 19 -23 7Z" fill="var(--metal)" stroke="var(--edge)"/>
+        <path d="M-23 0 0 12 23 0" stroke="var(--ake-mint)" stroke-width="2"/>
+        <path d="M-17 0 0 -9 17 0 0 9Z" fill="var(--ake-mint)" opacity=".6" filter="url(#glow)"/>
+        <path d="M-10 0 0 -5 10 0 0 5Z" fill="var(--ake-mint)"/>
+      </g>
+    </defs>
+    <Rack />
+    <g mask="url(#field)">
+      <rect width="680" height="500" fill="url(#grid)" />
+    </g>
+    <g stroke="var(--ake-accent)" stroke-linecap="round">
+      {traces.map((d, index) => (
+        <g>
+          <path {d} opacity=".42" stroke-width="1.3"/>
+          <path {d} transform="translate(0 8)" opacity=".2"/>
+          <g class:list={["packet", { inbound: index % 2 === 0 }]} style={`--delay: -${(index * 137 % 380) / 100}s`}>
+            <path {d} pathLength="100" stroke-width="8" opacity=".25"/>
+            <path {d} pathLength="100" stroke-width="3"/>
+          </g>
+        </g>
+      ))}
+    </g>
+    {sparks.map(([x,y]) => <path d={`M${x-3} ${y}h6m-3 -3v6`} stroke="var(--ake-muted)" opacity=".72"/>)}
+    {chips.map(([x,y]) => (
+      <g>
+        <use href="#chip" {x} {y} />
+        <path d={`M${x} ${y-9}v-47`} stroke="var(--ake-accent)" stroke-dasharray="2 5"/>
+        <circle cx={x} cy={y-56} r="2.5" fill="var(--ake-accent)"/>
+      </g>
+    ))}
+    {!product && (
+      <g transform="translate(340 141)">
+        <use href="#lit-unit" y="160" />
+        <use href="#lit-unit" y="80" />
+        <g class="float"><use href="#branded-unit" /></g>
+      </g>
+    )}
+    {product?.slug === "security" && <Security />}
+    {product?.slug === "services-and-stacks" && <Stacks />}
+    {product?.slug === "backup-and-recovery" && <Recovery />}
+  </svg>
+  <button type="button" class="motion control" aria-label="Pause animation" hidden>
+    <Icon name="pause" size={16} /><Icon name="play" size={16} />
+  </button>
+</div>
+<script>
+  const motion = document.querySelector<HTMLButtonElement>(".motion")!;
+  motion.hidden = false;
+  motion.addEventListener("click", () => {
+    const paused = motion.classList.toggle("paused");
+    motion.setAttribute("aria-label", paused ? "Play animation" : "Pause animation");
+  });
+</script>
