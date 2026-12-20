@@ -175,7 +175,7 @@ footer .ake-brand { width: 8rem; }
 }
 @media (max-width: 47.99rem) {
   .wrap { width: 88%; }
-  .hero { display: block; padding-block: 3rem 1.4rem; }
+  .hero { grid-template-columns: minmax(0, 1fr); padding-block: 3rem 1.4rem; }
   .eyebrow { font-size: .72rem; margin-bottom: 1rem; }
   h1 { font-size: min(10.3vw, 4rem); }
   .detail h1 { font-size: min(9.4vw, 3.6rem); }

@@ -53,5 +53,5 @@
   .art { width: 112%; margin-left: -7%; }
 }
 @media (max-width: 47.99rem) {
-  .art { width: min(112%, 31rem); margin: 1.1rem 0 0; left: 50%; transform: translateX(-50%); }
+  .art { width: min(112%, 31rem); margin: 1.1rem 0 0; justify-self: center; }
 }
