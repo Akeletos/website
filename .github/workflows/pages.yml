@@ -18,6 +18,7 @@ jobs:
     environment: website-build
     permissions:
       contents: read
+      pages: read
     env:
       ASTRO_TELEMETRY_DISABLED: '1'
     steps:
@@ -44,10 +45,18 @@ jobs:
           npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run check:design
       - run: npm run check
+      - name: Resolve the public site URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          url=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq '.html_url | sub("^http:"; "https:")')
+          [[ "$url" == https://* ]]
+          echo "SITE_URL=${url%/}/" >> "$GITHUB_ENV"
       - run: npm run build
       - name: Verify static output
         run: |
           test -s dist/index.html
+          grep -Fq "rel=\"canonical\" href=\"$SITE_URL\"" dist/index.html
           test -s dist/_astro/dm-sans-OFL.txt
           test -s dist/_astro/dm-mono-OFL.txt
           test -z "$(find dist -type l -print -quit)"

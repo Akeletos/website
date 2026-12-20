@@ -26,10 +26,10 @@ npm run build
 npm run preview
 ```
 
-The default site URL is `https://akeletos.github.io/website/`. Set
+Local builds default to `https://akeletos.github.io/website/`. Set
 `SITE_URL` to the full public URL, including its path, to change the base
 path and canonical URLs. For example, to test a domain root locally, run
-`SITE_URL=https://example.com/ npm run build` and use the same variable for
+`SITE_URL=https://akeletos.com/ npm run build` and use the same variable for
 preview.
 
 The build writes the four pages, bundled assets and both font licenses to
@@ -45,6 +45,10 @@ the `DESIGN_SYSTEM_DEPLOY_KEY` secret to `main`. Its public key grants
 read-only access to the design system. Installation runs with npm lifecycle
 scripts disabled and the key is removed before the design and type checks.
 The workflow does not share the npm cache between runs.
+
+The build reads the public URL from GitHub Pages and sets `SITE_URL` so
+assets, navigation and canonical links use the configured domain and path.
+After a domain change, rerun the workflow on `main` to rebuild those URLs.
 
 A separate job in the `github-pages` environment deploys only the
 `dist/` artifact. Pull requests do not trigger this workflow.
