@@ -36,3 +36,15 @@ The build writes the four pages, bundled assets and both font licenses to
 `dist/`. Only that directory is needed for static hosting. Visitors do not
 need GitHub access. Keep private repository credentials out of untrusted
 pull request builds.
+
+## GitHub Pages
+
+The `Publish website` workflow builds pushes to `main` and can also be
+started manually on that branch. The `website-build` environment restricts
+the `DESIGN_SYSTEM_DEPLOY_KEY` secret to `main`. Its public key grants
+read-only access to the design system. Installation runs with npm lifecycle
+scripts disabled and the key is removed before the design and type checks.
+The workflow does not share the npm cache between runs.
+
+A separate job in the `github-pages` environment deploys only the
+`dist/` artifact. Pull requests do not trigger this workflow.

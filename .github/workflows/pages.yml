@@ -1,0 +1,70 @@
+name: Publish website
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: website-build
+    permissions:
+      contents: read
+    env:
+      ASTRO_TELEMETRY_DISABLED: '1'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - name: Install dependencies
+        env:
+          DESIGN_SYSTEM_KEY: ${{ secrets.DESIGN_SYSTEM_DEPLOY_KEY }}
+        shell: bash
+        run: |
+          umask 077
+          key="$RUNNER_TEMP/design-system"
+          trap 'rm -f "$key" "$key.hosts"' EXIT
+          printf '%s\n' "$DESIGN_SYSTEM_KEY" > "$key"
+          unset DESIGN_SYSTEM_KEY
+          # GitHub's published Ed25519 host key
+          echo 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "$key.hosts"
+          export GIT_SSH_COMMAND="ssh -i $key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$key.hosts"
+          npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run check:design
+      - run: npm run check
+      - run: npm run build
+      - name: Verify static output
+        run: |
+          test -s dist/index.html
+          test -s dist/_astro/dm-sans-OFL.txt
+          test -s dist/_astro/dm-mono-OFL.txt
+          test -z "$(find dist -type l -print -quit)"
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
