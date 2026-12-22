@@ -1,0 +1,14 @@
+---
+import Site from "../layouts/Site.astro";
+import { contact } from "../data/contact";
+---
+<Site page="Contact" description="Contact the person behind Akeletos with questions or feedback about the planned products.">
+  <section class="wrap contact" aria-labelledby="contact-heading">
+    <h1 id="contact-heading">Contact</h1>
+    <p class="intro">Questions or feedback about the planned products? Send an email.</p>
+    <address>
+      <strong>{contact.name}</strong>
+      <a href={`mailto:${contact.email}`}>{contact.email}</a>
+    </address>
+  </section>
+</Site>

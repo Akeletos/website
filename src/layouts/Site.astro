@@ -9,14 +9,16 @@ import social from "@akeletos/design-system/assets/profile/akeletos-social.png?u
 
 interface Props {
   product?: Product;
+  page?: string;
   description: string;
 }
 
-const { product, description } = Astro.props;
-const title = product ? `${product.name} · Akeletos` : "Akeletos · Kubernetes tools for operators";
+const { product, page, description } = Astro.props;
+const name = product?.name ?? page;
+const title = name ? `${name} · Akeletos` : "Akeletos · Kubernetes cluster and service management";
 const home = import.meta.env.BASE_URL;
 const navigation = [
-  { label: "Overview", href: home, current: !product },
+  { label: "Overview", href: home, current: !name },
   ...products.map(item => ({ label: item.name, href: productUrl(item), current: item.slug === product?.slug })),
 ];
 ---
@@ -64,7 +66,10 @@ const navigation = [
     <footer>
       <div class="wrap flex items-center justify-between">
         <a class="ake-brand" href={home} aria-label="Akeletos"></a>
-        <a href={home + "#products"}>All products <Icon name="right" size={17} /></a>
+        <div class="flex flex-wrap justify-end gap-x-8 gap-y-3">
+          <a href={home + "#products"}>All products</a>
+          <a href={home + "contact/"} aria-current={page === "Contact" ? "page" : undefined}>Contact</a>
+        </div>
       </div>
     </footer>
     <script>

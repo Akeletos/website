@@ -1,5 +1,4 @@
 ---
-import symbol from "@akeletos/design-system/assets/icon/akeletos-dark.svg?url";
 const screws = [[0,-75], [0,75], [-144,0], [144,0]];
 ---
 <defs>
@@ -12,20 +11,20 @@ const screws = [[0,-75], [0,75], [-144,0], [144,0]];
   <path id="plate" d="M-166 -7 -14 -87Q0 -94 14 -87L166 -7Q179 0 166 7L14 87Q0 94 -14 87L-166 7Q-179 0 -166 -7Z"/>
   <path id="rim" d="M-171 0Q-172 4 -166 7L-14 87Q0 94 14 87L166 7Q172 4 171 0"/>
   <g id="unit">
-    <use href="#plate" y="40" fill="var(--ake-pine)" stroke="var(--ake-mint)" stroke-width="4" filter="url(#bloom)"/>
-    <use href="#rim" y="36" stroke="var(--ake-mint)" stroke-width="10" filter="url(#glow)"/>
+    <use href="#plate" y="40" fill="var(--ake-pine)" stroke="var(--ake-mint)" stroke-width="4" class="glow" filter="url(#bloom)"/>
+    <use href="#rim" y="36" stroke="var(--ake-mint)" stroke-width="10" class="glow" filter="url(#glow)"/>
     <use href="#rim" y="36" stroke="var(--ake-mint)" stroke-width="4"/>
     <path d="M-172 0V28Q-172 34 -166 37L-14 117Q0 124 14 117L166 37Q172 34 172 28V0" fill="url(#front)" stroke="var(--metal)"/>
     <use href="#rim" y="29" stroke="var(--ake-graphite)" stroke-opacity=".55" />
     <g transform="translate(-159 16) skewY(27.75)">
       <rect width="126" height="15" rx="4" fill="var(--ake-graphite)" opacity=".55"/>
-      <path d="M7 7h21" stroke="var(--ake-mint)" stroke-width="12" filter="url(#glow)" />
+      <path d="M7 7h21" stroke="var(--ake-mint)" stroke-width="12" class="glow" filter="url(#glow)" />
       {[7,16,25].map(x => <rect x={x} y="4" width="6" height="6" rx="2" fill="var(--shine)"/>)}
       <rect x="43" y="6" width="56" height="3" rx="1.5" fill="var(--ake-graphite)"/>
       <circle cx="116" cy="7.5" r="2" fill="var(--edge)"/>
     </g>
     <g transform="translate(30 88) skewY(-27.75)">
-      <path d="M91 0h29" stroke="var(--ake-mint)" stroke-width="9" filter="url(#glow)" />
+      <path d="M91 0h29" stroke="var(--ake-mint)" stroke-width="9" class="glow" filter="url(#glow)" />
       <path d="M91 0h29" stroke="var(--shine)" stroke-width="3" stroke-linecap="round"/>
       {Array.from({ length: 10 }, (_, i) =>
         <rect x={i*5} y="-6" width="2.4" height="12" rx="1.2" fill="var(--ake-graphite)" opacity=".7"/>)}
@@ -36,15 +35,8 @@ const screws = [[0,-75], [0,75], [-144,0], [144,0]];
   </g>
   <g id="lit-unit">
     <use href="#unit"/>
-    <use href="#plate" transform="scale(.92)" fill="var(--ake-pine)" stroke="var(--ake-mint)" stroke-width="6" filter="url(#bloom)"/>
+    <use href="#plate" transform="scale(.92)" fill="var(--ake-pine)" stroke="var(--ake-mint)" stroke-width="6" class="glow" filter="url(#bloom)"/>
     <use href="#plate" transform="scale(.92)" fill="var(--ake-mint)" fill-opacity=".26" stroke="var(--shine)" stroke-width="2.5"/>
-    <use href="#plate" transform="scale(.93)" stroke="var(--ake-mint)" stroke-width="9" filter="url(#glow)"/>
-  </g>
-  <g id="branded-unit">
-    <use href="#unit"/>
-    <g transform="matrix(.96 .51 -.96 .51 0 0)">
-      <image href={symbol} x="-51" y="-44" width="102" height="88" filter="url(#bloom)"/>
-      <image href={symbol} x="-51" y="-44" width="102" height="88" />
-    </g>
+    <use href="#plate" transform="scale(.93)" stroke="var(--ake-mint)" stroke-width="9" class="glow" filter="url(#glow)"/>
   </g>
 </defs>

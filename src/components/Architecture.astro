@@ -1,0 +1,25 @@
+---
+import Icon from "./Icon.astro";
+import { products, productUrl } from "../data/products";
+import "../styles/architecture.css";
+---
+<div class="architecture">
+  {products.map(product => {
+    const { source, link, direction, target } = product.architecture;
+    return (
+      <article>
+        <h3><Icon name={product.icon} />{product.name}</h3>
+        <div class="zone">
+          <p class="place">{source.place}</p>
+          <div class="node"><strong>{source.name}</strong><p>{source.copy}</p></div>
+        </div>
+        <p class:list={["link", direction]}><Icon name="down" size={20} />{link}</p>
+        <div class:list={["zone", { optional: target.optional }]}>
+          <p class="place">{target.place}</p>
+          <div class="node"><strong>{target.name}</strong><p>{target.copy}</p></div>
+        </div>
+        <a href={productUrl(product)}>Explore {product.name} <Icon name="right" size={18} /></a>
+      </article>
+    );
+  })}
+</div>

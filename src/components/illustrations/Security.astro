@@ -1,38 +1,25 @@
 ---
-const shield = "M-6 -120Q0 -124 6 -120Q51 -92 104 -85Q112 -84 112 -76V-14C112 49 69 98 6 128Q0 131 -6 128C-69 98 -112 49 -112 -14V-76Q-112 -84 -104 -85Q-51 -92 -6 -120Z";
+import TopIcon from "./TopIcon.astro";
+
+const clusters = [
+  { x: 120, y: 345, path: "M120 325V241L250 172" },
+  { x: 340, y: 390, path: "M340 370V205" },
+  { x: 560, y: 345, path: "M560 325V241L430 172" },
+];
 ---
-<defs>
-  <clipPath id="shield-face"><path d={shield} /></clipPath>
-  <linearGradient id="rim-light" x2="0" y2="1">
-    <stop stop-color="var(--shine)"/>
-    <stop offset=".48" stop-color="var(--ake-mint)"/>
-    <stop offset="1" stop-color="var(--ake-pine)"/>
-  </linearGradient>
-  <linearGradient id="glass" x2="0" y2="1">
-    <stop stop-color="var(--ake-pine)"/>
-    <stop offset=".65" stop-color="var(--metal)"/>
-    <stop offset="1" stop-color="var(--ake-graphite)"/>
-  </linearGradient>
-  <linearGradient id="sweep" x2="0" y2="1">
-    <stop stop-color="var(--ake-mint)" stop-opacity="0"/>
-    <stop offset="1" stop-color="var(--ake-mint)" stop-opacity=".5"/>
-  </linearGradient>
-</defs>
-<use href="#lit-unit" transform="translate(340 332) scale(.93)"/>
-<ellipse cx="340" cy="332" rx="78" ry="22" fill="var(--ake-graphite)" opacity=".65" filter="url(#bloom)"/>
-<g transform="translate(340 178)">
-  <path d={shield} stroke="var(--ake-mint)" stroke-width="7" filter="url(#bloom)"/>
-  <path d={shield} fill="var(--metal)" stroke="url(#rim-light)" stroke-width="4"/>
-  <g transform="scale(.91)">
-    <g clip-path="url(#shield-face)">
-      <rect x="-112" y="-124" width="224" height="256" fill="url(#glass)"/>
-      <path d="M0 -124V132H-112V-124Z" fill="var(--ake-mint)" opacity=".1"/>
-      <rect x="-112" y="-124" width="224" height="256" fill="url(#grid)"/>
-      <g class="scan">
-        <rect x="-112" y="-65" width="224" height="65" fill="url(#sweep)"/>
-        <path d="M-112 0H112" stroke="var(--shine)" stroke-width="3"/>
-      </g>
+{clusters.map(({ x, y, path }, index) => (
+  <g>
+    <use href="#unit" transform={`translate(${x} ${y}) scale(.46)`} />
+    <g stroke="var(--ake-accent)" stroke-linecap="round">
+      <path d={path} stroke-width="2" opacity=".6" />
+      <path class="flow" d={path} pathLength="100" stroke-width="6" style={`--delay: -${index * 1.1}s`} />
     </g>
-    <path d={shield} stroke="var(--ake-mint)" stroke-width="1.6"/>
+    <use href="#chip" x={x} y={y - 12} />
   </g>
+))}
+<g transform="translate(340 122) scale(.8)">
+  <use href="#unit" />
+  <TopIcon name="shield" />
 </g>
+<text class="label" x="340" y="30">Central application</text>
+<text class="label" x="340" y="484">One sensor in each cluster</text>

@@ -1,16 +1,17 @@
 ---
 import Site from "../layouts/Site.astro";
 import Icon from "../components/Icon.astro";
+import Architecture from "../components/Architecture.astro";
 import Server from "../components/Server.astro";
 import { products, productUrl } from "../data/products";
 
-const description = "Akeletos is building three independent tools to help you find security risks, deploy services, and restore data.";
+const description = "Akeletos is building independent Kubernetes tools to help you run services across clusters, find security risks, and restore data.";
 ---
 <Site {description}>
   <section class="wrap hero" aria-labelledby="headline">
     <div>
       <p class="eyebrow">Product preview</p>
-      <h1 id="headline">Kubernetes tools<br /><span>for operators.</span></h1>
+      <h1 id="headline">Manage clusters<br /><span>and services.</span></h1>
       <p class="intro">{description}</p>
       <div class="actions flex flex-wrap gap-3">
         <a class="ake-button" href="#products">Explore products</a>
@@ -27,6 +28,7 @@ const description = "Akeletos is building three independent tools to help you fi
       {products.map(product => (
         <a class="card" href={productUrl(product)}>
           <Icon name={product.icon} size={36} />
+          <p class="status">{product.status}</p>
           <h3>{product.name} <Icon name="right" size={19} /></h3>
           <p>{product.summary}</p>
         </a>
@@ -34,23 +36,11 @@ const description = "Akeletos is building three independent tools to help you fi
     </div>
   </section>
   <section id="architecture" class="band" aria-labelledby="architecture-title">
-    <div class="wrap grid gap-10 md:grid-cols-2">
-      <div>
-        <p class="eyebrow">Architecture</p>
-        <h2 id="architecture-title">What runs in <span class="inline-block">your cluster?</span></h2>
-        <p class="intro">Each product works independently. Start with the one that fits your workflow and see which components you’ll need.</p>
-      </div>
-      <div>
-        {products.map((product, index) => (
-          <details open={index === 0}>
-            <summary><Icon name={product.icon} />{product.name}</summary>
-            {product.components.map(([title, copy]) => (
-              <p><strong>{title}</strong> {copy}</p>
-            ))}
-            <a class="inline-flex items-center gap-2" href={productUrl(product)}>Explore {product.name} <Icon name="right" size={18}/></a>
-          </details>
-        ))}
-      </div>
+    <div class="wrap">
+      <p class="eyebrow">Architecture</p>
+      <h2 id="architecture-title">What runs in <span class="inline-block">your cluster?</span></h2>
+      <p class="intro">Each product is designed to work on its own. Start with the one that fits your workflow and see which components it will need.</p>
+      <Architecture />
     </div>
   </section>
 </Site>

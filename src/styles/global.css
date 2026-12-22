@@ -108,7 +108,8 @@ h3 { font-size: clamp(1.25rem, 1.8vw, 1.55rem); letter-spacing: -.03em; }
 .columns > :first-child { padding-left: 0; }
 .columns > :last-child { padding-right: 0; }
 .columns > * + * { border-left: 1px solid var(--ake-line); }
-.card h3 { color: var(--ake-text); margin-top: 1.2rem; }
+.card .status { margin-top: 1.2rem; font: 400 .85rem/1.5 var(--ake-code); }
+.card h3 { color: var(--ake-text); margin-top: .35rem; }
 .card .icon-right { display: inline-block; vertical-align: middle; margin-left: .25rem; color: var(--ake-accent); }
 .card:is(:hover, :focus-visible) h3 { color: var(--ake-accent); }
 .card:is(:hover, :focus-visible) > svg {
@@ -137,12 +138,9 @@ summary {
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; margin-left: auto; }
 details[open] summary::after { content: "−"; }
-summary svg, summary:hover, details[open] summary { color: var(--ake-accent); }
+summary:hover, details[open] summary { color: var(--ake-accent); }
 .step { color: var(--ake-accent); font: 400 .9rem var(--ake-code); }
 details p:last-child { margin: 0 0 1.5rem; }
-details strong { display: block; color: var(--ake-text); }
-details a { margin-block: 1.25rem 1.6rem; font-weight: 700; }
-details a:hover { text-decoration: underline; }
 @media (prefers-reduced-motion: no-preference) {
   details[open] > p { animation: reveal .28s ease-out; }
   @keyframes reveal {
@@ -200,3 +198,7 @@ footer .ake-brand { width: 8rem; }
 @media (width < 22rem) {
   .actions .ake-button { width: 100%; }
 }
+
+.contact { padding-block: clamp(3rem, 8vw, 7rem); }
+.contact address { display: grid; justify-items: start; gap: .35rem; margin-top: 2.5rem; font-size: 1.15rem; font-style: normal; }
+.contact address a { text-decoration: underline; }

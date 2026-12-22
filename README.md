@@ -32,7 +32,7 @@ path and canonical URLs. For example, to test a domain root locally, run
 `SITE_URL=https://akeletos.com/ npm run build` and use the same variable for
 preview.
 
-The build writes the four pages, bundled assets and both font licenses to
+The build writes the five pages, bundled assets and both font licenses to
 `dist/`. Only that directory is needed for static hosting. Visitors do not
 need GitHub access. Keep private repository credentials out of untrusted
 pull request builds.

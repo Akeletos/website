@@ -1,25 +1,32 @@
-<defs>
-  <g id="cluster">
-    <use href="#lit-unit" y="78"/>
-    <use href="#unit"/>
-    <g transform="matrix(1 .53 -1 .53 0 0)" stroke="var(--ake-mint)" stroke-width="5">
-      <path d="M-46 -28H46V28H-46Z M-46 39H46 M-46 50H46" />
-      <path d="M-17 0H17 M0 -17V17" />
-    </g>
-  </g>
-</defs>
-<g stroke="var(--ake-accent)" stroke-width="2.5">
-  {["M340 187V246L165 336", "M340 187V246L515 336"].map(d => (
+---
+import TopIcon from "./TopIcon.astro";
+
+const clusters = [
+  { x: 165, path: "M340 200V222L190 301" },
+  { x: 515, path: "M340 200V222L490 301" },
+];
+---
+<g stroke="var(--ake-accent)" stroke-linecap="round">
+  {clusters.map(({ path }) => (
     <g>
-      <path {d} opacity=".6" />
-      <path class="deploy" {d} pathLength="100" stroke-width="10" stroke-linecap="round" />
+      <path d={path} stroke-width="2" stroke-dasharray="4 7" />
+      <path class="flow" d={path} pathLength="100" stroke-width="6" />
     </g>
   ))}
 </g>
-<circle cx="340" cy="246" r="6" stroke="var(--ake-accent)" fill="var(--ake-bg)" stroke-width="3"/>
-<g transform="translate(340 102) scale(.68)">
-  <use href="#lit-unit" y="78"/>
-  <use href="#branded-unit"/>
+<g transform="translate(340 112) scale(.6)">
+  <use href="#plate" y="30" transform="scale(1.22)" stroke="var(--ake-muted)" stroke-width="2" stroke-dasharray="7 8" />
+  <use href="#unit" />
+  <TopIcon name="architecture" />
 </g>
-<use href="#cluster" transform="translate(165 305) scale(.62)"/>
-<use href="#cluster" transform="translate(515 305) scale(.62)"/>
+{clusters.map(({ x }, index) => (
+  <g>
+    <g transform={`translate(${x} 312) scale(.62)`}>
+      <use href="#lit-unit" y="78" />
+      <use href="#unit" />
+      <TopIcon name="layers" />
+    </g>
+    <text class="label" x={x} y="468">Operator <tspan>cluster {index + 1}</tspan></text>
+  </g>
+))}
+<text class="label" x="340" y="28">Orchestrator <tspan>optional</tspan></text>

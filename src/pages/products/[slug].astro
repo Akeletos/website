@@ -17,7 +17,7 @@ const { product } = Astro.props;
       <a class="back inline-flex items-center gap-2" href={import.meta.env.BASE_URL + "#products"}>
         <Icon name="back" size={18} /> All products
       </a>
-      <p class="eyebrow">Planned product</p>
+      <p class="eyebrow">{product.status}</p>
       <h1>{product.name}</h1>
       <p class="intro">{product.description}</p>
     </div>

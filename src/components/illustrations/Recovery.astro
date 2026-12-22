@@ -1,28 +1,32 @@
+---
+const flows = ["M130 262V292L238 349", "M442 349L540 297V280"];
+---
 <defs>
   <g id="disk">
-    <ellipse rx="87" ry="34" cy="49" fill="var(--ake-mint)" filter="url(#bloom)"/>
-    <ellipse rx="87" ry="34" cy="47" fill="var(--ake-pine)" stroke="var(--ake-mint)" stroke-width="4"/>
     <path d="M-89 0V41a89 34 0 0 0 178 0V0" fill="url(#front)" stroke="var(--edge)" />
-    <ellipse rx="89" ry="34" fill="url(#lid)" stroke="var(--edge)" stroke-width="2"/>
-    <path d="M-68 39q6 4 14 6" stroke="var(--ake-mint)" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="60" cy="43" r="3" fill="var(--shine)"/>
-  </g>
-  <g id="archive">
-    <use href="#lit-unit" transform="translate(0 130) scale(.76)"/>
-    <use href="#disk" y="59"/>
-    <use href="#disk"/>
-    <ellipse rx="57" ry="20" stroke="var(--ake-mint)" stroke-width="2" />
-    <path d="M0 -12V0L26 6" stroke="var(--ake-mint)" stroke-width="4" />
+    <path d="M-89 41a89 34 0 0 0 178 0" stroke="var(--ake-mint)" stroke-width="4" />
+    <ellipse rx="89" ry="34" fill="url(#lid)" stroke="var(--edge)" stroke-width="2" />
+    <circle cx="60" cy="43" r="3" fill="var(--shine)" />
   </g>
 </defs>
-<use href="#archive" x="185" y="170"/>
-<use href="#archive" x="495" y="170"/>
-<g stroke="var(--ake-accent)" stroke-linecap="round" stroke-width="4">
-  {["M198 110Q340 -10 482 110", "M476 402Q340 497 204 402"].map(d => (
+<use href="#plate" transform="translate(540 211) scale(.7)" stroke="var(--ake-muted)" stroke-width="2" stroke-dasharray="7 8" />
+{[[130, 190], [340, 350], [540, 190]].map(([x, y], index) => (
+  <g transform={`translate(${x} ${y}) scale(.58)`}>
+    <use href="#lit-unit" />
+    <use href="#disk" y="-41" />
+    {index === 1 && <use href="#disk" y="-100" />}
+    {index === 2 && <path d="M-26 -42 -7 -30 28 -54" stroke="var(--ake-mint)" stroke-width="8" stroke-linecap="round" />}
+  </g>
+))}
+<g stroke="var(--ake-accent)" stroke-linecap="round">
+  {flows.map((path, index) => (
     <g>
-      <path {d} opacity=".6"/>
-      <path class="transfer" {d} pathLength="100" stroke-width="7" />
+      <path d={path} stroke-width="2.5" opacity=".7" />
+      <path class="flow" d={path} pathLength="100" stroke-width="7" style={`--delay: -${index * 1.6}s`} />
     </g>
   ))}
-  <path d="M453 113 482 110 477 81 M233 399 204 402 209 431"/>
+  <path d="M224 351 238 349 232 336 M531 291 540 280 549 291" stroke-width="3" />
 </g>
+<text class="label" x="130" y="100">Service data</text>
+<text class="label" x="340" y="456">Backup</text>
+<text class="label" x="540" y="100">Test restore <tspan>verified</tspan></text>

@@ -1,0 +1,25 @@
+---
+import TopIcon from "./TopIcon.astro";
+import { products } from "../../data/products";
+
+// Separate positions keep the products visually independent.
+const places = [
+  { x: 340, y: 128, scale: .94, label: 275 },
+  { x: 170, y: 352, scale: .66, label: 466 },
+  { x: 510, y: 352, scale: .66, label: 466 },
+];
+---
+{products.map((product, index) => {
+  const { x, y, scale, label } = places[index];
+  return (
+    <g>
+      <g transform={`translate(${x} ${y}) scale(${scale})`}>
+        <g class={index === 0 ? "float" : undefined}>
+          <use href="#unit" />
+          <TopIcon name={product.icon} />
+        </g>
+      </g>
+      <text class="label" x={x} y={label}>{product.name}</text>
+    </g>
+  );
+})}

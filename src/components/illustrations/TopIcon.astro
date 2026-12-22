@@ -1,0 +1,11 @@
+---
+import { paths } from "../../data/icons";
+
+interface Props { name: keyof typeof paths; size?: number }
+const { name, size = 4 } = Astro.props;
+---
+<path
+  d={paths[name]}
+  transform={`matrix(1.25 0 0 .72 0 0) scale(${size}) translate(-12 -12)`}
+  stroke="var(--ake-mint)" stroke-width="1.7" stroke-linecap="round"
+/>
